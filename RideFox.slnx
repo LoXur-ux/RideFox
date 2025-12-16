@@ -1,0 +1,25 @@
+<Solution>
+  <Folder Name="/RideFox.Common/">
+    <Project Path="RideFox.Common.Authtorization/RideFox.Common.Authtorization.csproj" Id="d3aa18aa-2a8e-4b31-91c9-a78c0df23c17" />
+    <Project Path="RideFox.Common/RideFox.Common.csproj" />
+  </Folder>
+  <Folder Name="/RideFox.Rider/" />
+  <Folder Name="/RideFox.Rider/RideFox.Rider.IdentityService/">
+    <Project Path="RideFox.Rider/RideFox.Rider.IdentityService/RideFox.Rider.IdentityService.Api/RideFox.Rider.IdentityService.Api.csproj" Id="ef33b805-8598-4e1e-9d7b-f549bd692099" />
+    <Project Path="RideFox.Rider/RideFox.Rider.IdentityService/RideFox.Rider.IdentityService.Application/RideFox.Rider.IdentityService.Application.csproj" />
+    <Project Path="RideFox.Rider/RideFox.Rider.IdentityService/RideFox.Rider.IdentityService.Domain/RideFox.Rider.IdentityService.Domain.csproj" />
+    <Project Path="RideFox.Rider/RideFox.Rider.IdentityService/RideFox.Rider.IdentityService.Infrastructure/RideFox.Rider.IdentityService.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/RideFox.Rider/RideFox.Rider.TitleService/">
+    <Project Path="RideFox.Rider/RideFox.Rider.TitleService/RideFox.Rider.TitleService.Application/RideFox.Rider.TitleService.Application.csproj" />
+    <Project Path="RideFox.Rider/RideFox.Rider.TitleService/RideFox.Rider.TitleService.Domain/RideFox.Rider.TitleService.Domain.csproj" />
+    <Project Path="RideFox.Rider/RideFox.Rider.TitleService/RideFox.Rider.TitleService.Infrastructure/RideFox.Rider.TitleService.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+    <File Path=".protoling.yaml" />
+  </Folder>
+  <Folder Name="/Solution Items/.githooks/">
+    <File Path=".githooks/commit-msg" />
+  </Folder>
+</Solution>

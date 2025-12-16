@@ -1,0 +1,47 @@
+# commit-msg hook
+# Формат коммита:
+#   TASK-1234: Краткое описание
+#
+
+set -e
+
+COMMIT_MSG_FILE="$1"
+
+# Защита от некорректного вызова
+if [ -z "$COMMIT_MSG_FILE" ] || [ ! -f "$COMMIT_MSG_FILE" ]; then
+  echo "commit-msg: не найден файл сообщения коммита"
+  exit 1
+fi
+
+# Берём ТОЛЬКО первую строку (заголовок)
+COMMIT_TITLE=$(sed -n '1p' "$COMMIT_MSG_FILE")
+
+# Разрешаем merge-коммиты (Git генерирует их сам)
+if printf '%s\n' "$COMMIT_TITLE" | grep -qE '^Merge '; then
+  exit 0
+fi
+
+# Разрешаем revert-коммиты
+if printf '%s\n' "$COMMIT_TITLE" | grep -qE '^Revert '; then
+  exit 0
+fi
+
+# Основное правило формата
+# Пример: TASK-1644: Описание задачи
+REGEX='^((TASK|BAG|FEATURE)-[0-9]+|EMPTY): .{1,72}$'
+
+if ! printf '%s\n' "$COMMIT_TITLE" | grep -Eq "$REGEX"; then
+  echo
+  echo "❌ Неверный формат сообщения коммита."
+  echo
+  echo "Ожидаемый формат:"
+  echo "  TASK-1234: Краткое описание (до 72 символов)"
+  echo
+  echo "Примеры:"
+  echo "  TASK-1644: Добавлена валидация пользователя"
+  echo "  TASK-2048: Исправлен расчёт площади"
+  echo
+  exit 1
+fi
+
+exit 0

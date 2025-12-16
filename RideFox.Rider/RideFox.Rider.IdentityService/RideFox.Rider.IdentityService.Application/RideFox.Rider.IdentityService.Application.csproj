@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Mapster" Version="7.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\RideFox.Common.Authtorization\RideFox.Common.Authtorization.csproj" />
+    <ProjectReference Include="..\RideFox.Rider.IdentityService.Domain\RideFox.Rider.IdentityService.Domain.csproj" />
+  </ItemGroup>
+
+</Project>
