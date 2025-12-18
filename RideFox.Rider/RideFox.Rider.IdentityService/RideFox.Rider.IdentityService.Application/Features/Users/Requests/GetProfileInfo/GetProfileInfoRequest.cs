@@ -10,9 +10,9 @@ using RideFox.Rider.IdentityService.Domain.Interfaces;
 
 namespace RideFox.Rider.IdentityService.Application.Features.Users.Requests.GetProfileInfo;
 
-public record GetProfileInfoRequest(Guid UserId) : IRequest<GetProfileInfoRequestResponse>;
+public record GetProfileInfoRequest(Guid UserId) : IQuery<GetProfileInfoRequestResponse>;
 
-public class GetProfileInfoRequestHandler : IRequestHandler<GetProfileInfoRequest, GetProfileInfoRequestResponse>
+public class GetProfileInfoRequestHandler : IQueryHandler<GetProfileInfoRequest, GetProfileInfoRequestResponse>
 {
     private readonly IIdentityServiceDbContext _context;
     private readonly ILogger<GetProfileInfoRequestHandler> _logger;

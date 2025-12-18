@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using RideFox.Common.Domain.Interfaces;
 using RideFox.Rider.IdentityService.Domain.Interfaces;
 using RideFox.Rider.IdentityService.Infrastructure.Persistence.ContextConfigurations;
 
@@ -19,6 +20,7 @@ public static class DependencyInjection
                     errorCodesToAdd: null)));
 
         services.AddScoped<IIdentityServiceDbContext, IdentityServiceDbContext>();
+        services.AddScoped<ITransactionContext, IdentityServiceTransactionContext>();
 
         return services;
     }

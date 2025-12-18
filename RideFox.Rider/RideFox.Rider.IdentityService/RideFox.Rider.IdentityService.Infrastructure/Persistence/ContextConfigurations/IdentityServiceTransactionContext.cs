@@ -1,9 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore.Storage;
+using RideFox.Common.Domain.Interfaces;
 using RideFox.Rider.IdentityService.Domain.Interfaces;
 
 namespace RideFox.Rider.IdentityService.Infrastructure.Persistence.ContextConfigurations;
 
-internal class IdentityServiceTransactionContext : IIdentityServiceTransactionContext
+internal class IdentityServiceTransactionContext : ITransactionContext
 {
     private readonly IIdentityServiceDbContext _context;
 
@@ -75,6 +76,24 @@ internal class IdentityServiceTransactionContext : IIdentityServiceTransactionCo
         {
             await _transaction.DisposeAsync();
             _transaction = null;
+        }
+    }
+
+    public async Task SaveChanges(CancellationToken cancellationToken = default)
+    {
+        if(_transaction is null)
+        {
+            return;
+        }
+
+        try
+        {
+            await _context.SaveChanges(cancellationToken);
+        }
+        catch
+        {
+            await _transaction.RollbackAsync(cancellationToken);
+            throw;
         }
     }
 }

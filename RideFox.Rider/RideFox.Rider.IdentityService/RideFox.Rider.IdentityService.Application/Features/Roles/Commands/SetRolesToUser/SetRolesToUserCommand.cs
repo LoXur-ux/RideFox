@@ -1,6 +1,7 @@
 ﻿using CSharpFunctionalExtensions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using RideFox.Common.Domain.Interfaces;
 using RideFox.Common.Extensions;
 using RideFox.Common.Feature;
 using RideFox.Common.Mediator;

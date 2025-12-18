@@ -1,4 +1,5 @@
 ﻿using CSharpFunctionalExtensions;
+using MediatR;
 using RideFox.Common.Feature;
 
 namespace RideFox.Common.Mediator;
@@ -7,14 +8,14 @@ namespace RideFox.Common.Mediator;
 /// SQRS Запрос.
 /// </summary>
 /// <typeparam name="TResponse">Тип ответа.</typeparam>
-public interface IRequest<TResponse>
-    : MediatR.IRequest<Result<TResponse, Error>>;
+public interface IQuery<TResponse>
+    : IRequest<Result<TResponse, Error>>;
 
 /// <summary>
 /// SQRS Обработчик запроса.
 /// </summary>
-/// <typeparam name="TRequest">Тип запроса.</typeparam>
+/// <typeparam name="TQuery">Тип запроса.</typeparam>
 /// <typeparam name="TResponse">Тип ответа.</typeparam>
-public interface IRequestHandler<TRequest, TResponse>
-    : MediatR.IRequestHandler<TRequest, Result<TResponse, Error>>
-    where TRequest : IRequest<TResponse>;
+public interface IQueryHandler<TQuery, TResponse>
+    : IRequestHandler<TQuery, Result<TResponse, Error>>
+    where TQuery : IQuery<TResponse>;

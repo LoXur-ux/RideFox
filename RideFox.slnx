@@ -11,6 +11,7 @@
     <Project Path="RideFox.Rider/RideFox.Rider.IdentityService/RideFox.Rider.IdentityService.Infrastructure/RideFox.Rider.IdentityService.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/RideFox.Rider/RideFox.Rider.TitleService/">
+    <Project Path="RideFox.Rider/RideFox.Rider.TitleService/RideFox.Rider.TitleService.Api/RideFox.Rider.TitleService.Api.csproj" Id="20c4fbe4-b6ce-40b6-a132-893d4a6a4c1a" />
     <Project Path="RideFox.Rider/RideFox.Rider.TitleService/RideFox.Rider.TitleService.Application/RideFox.Rider.TitleService.Application.csproj" />
     <Project Path="RideFox.Rider/RideFox.Rider.TitleService/RideFox.Rider.TitleService.Domain/RideFox.Rider.TitleService.Domain.csproj" />
     <Project Path="RideFox.Rider/RideFox.Rider.TitleService/RideFox.Rider.TitleService.Infrastructure/RideFox.Rider.TitleService.Infrastructure.csproj" />
