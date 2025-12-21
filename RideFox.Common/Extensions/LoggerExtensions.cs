@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
-using RideFox.Common.Feature;
+using RideFox.Common.Common.Feature;
 
-namespace RideFox.Common.Extensions;
+namespace RideFox.Common.Common.Extensions;
 
 public static class LoggerExtensions
 {

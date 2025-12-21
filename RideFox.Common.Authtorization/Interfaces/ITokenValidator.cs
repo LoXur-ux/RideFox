@@ -1,6 +1,6 @@
 ﻿using CSharpFunctionalExtensions;
 using RideFox.Common.Authtorization.Models;
-using RideFox.Common.Feature;
+using RideFox.Common.Common.Feature;
 
 namespace RideFox.Common.Authtorization.Interfaces;
 

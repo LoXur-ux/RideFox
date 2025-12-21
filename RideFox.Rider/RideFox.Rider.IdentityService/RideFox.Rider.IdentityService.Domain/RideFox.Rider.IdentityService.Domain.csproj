@@ -7,11 +7,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.1" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\RideFox.Common\RideFox.Common.csproj" />
+    <ProjectReference Include="..\..\..\RideFox.Common\RideFox.Common.Common.csproj" />
   </ItemGroup>
 
 </Project>

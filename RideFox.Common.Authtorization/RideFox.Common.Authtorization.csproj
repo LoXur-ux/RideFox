@@ -15,7 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\RideFox.Common\RideFox.Common.csproj" />
+    <ProjectReference Include="..\RideFox.Common\RideFox.Common.Common.csproj" />
   </ItemGroup>
 
 </Project>

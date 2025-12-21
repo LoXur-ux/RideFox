@@ -1,7 +1,7 @@
 <Solution>
   <Folder Name="/RideFox.Common/">
     <Project Path="RideFox.Common.Authtorization/RideFox.Common.Authtorization.csproj" Id="d3aa18aa-2a8e-4b31-91c9-a78c0df23c17" />
-    <Project Path="RideFox.Common/RideFox.Common.csproj" />
+    <Project Path="RideFox.Common/RideFox.Common.Common.csproj" />
   </Folder>
   <Folder Name="/RideFox.Rider/" />
   <Folder Name="/RideFox.Rider/RideFox.Rider.IdentityService/">

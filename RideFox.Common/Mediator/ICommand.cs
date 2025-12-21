@@ -1,20 +1,21 @@
 ﻿using CSharpFunctionalExtensions;
-using RideFox.Common.Feature;
+using MediatR;
+using RideFox.Common.Common.Feature;
 
-namespace RideFox.Common.Mediator;
+namespace RideFox.Common.Common.Mediator;
 
 /// <summary>
 /// SQRS Команда.
 /// </summary>
 public interface ICommand
-    : MediatR.IRequest<UnitResult<Error>>;
+    : IRequest<UnitResult<Error>>;
 
 /// <summary>
 /// SQRS Обработчик команды.
 /// </summary>
 /// <typeparam name="TCommand">Тип команды.</typeparam>
 public interface ICommandHandler<TCommand>
-    : MediatR.IRequestHandler<TCommand, UnitResult<Error>>
+    : IRequestHandler<TCommand, UnitResult<Error>>
     where TCommand : ICommand;
 
 /// <summary>
@@ -22,7 +23,7 @@ public interface ICommandHandler<TCommand>
 /// </summary>
 /// <typeparam name="TResponse">Тип ответа.</typeparam>
 public interface ICommand<TResponse>
-    : MediatR.IRequest<Result<TResponse, Error>>;
+    : IRequest<Result<TResponse, Error>>;
 
 /// <summary>
 /// SQRS Обработчик команды с ответом.
@@ -30,5 +31,5 @@ public interface ICommand<TResponse>
 /// <typeparam name="TCommand">Тип команды.</typeparam>
 /// <typeparam name="TResponse">Тип ответа</typeparam>
 public interface ICommandHandler<TCommand, TResponse>
-    : MediatR.IRequestHandler<TCommand, Result<TResponse, Error>>
+    : IRequestHandler<TCommand, Result<TResponse, Error>>
     where TCommand : ICommand<TResponse>;

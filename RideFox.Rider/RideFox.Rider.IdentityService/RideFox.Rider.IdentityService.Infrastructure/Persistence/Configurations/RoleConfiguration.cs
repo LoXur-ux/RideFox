@@ -1,22 +1,22 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
+﻿using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using RideFox.Common.Common.Domain.Abstracts;
 using RideFox.Rider.IdentityService.Domain.Entities;
 
 namespace RideFox.Rider.IdentityService.Infrastructure.Persistence.Configurations;
 
-internal class RoleConfiguration : IEntityTypeConfiguration<Role>
+internal class RoleConfiguration : EntityTypeConfiguration<Role>
 {
-    public void Configure(EntityTypeBuilder<Role> builder)
+    public override void ConfigureEntity(EntityTypeBuilder<Role> builder)
     {
-        builder.HasKey(r => r.Id);
-
-        builder.HasMany(r => r.Users)
-               .WithOne(ur => ur.Role)
-               .HasForeignKey(ur => ur.RoleId)
-               .IsRequired();
+        builder.HasIndex(x => x.Name)
+            .IsUnique();
 
         builder.Property(r => r.Name)
-               .HasMaxLength(120)
-               .IsRequired();
+            .HasMaxLength(120)
+            .IsRequired();
+
+        builder.Property(r => r.Description)
+            .HasMaxLength(2048)
+            .IsRequired();
     }
 }

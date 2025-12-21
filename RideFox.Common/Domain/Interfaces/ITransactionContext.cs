@@ -1,4 +1,4 @@
-﻿namespace RideFox.Common.Domain.Interfaces;
+﻿namespace RideFox.Common.Common.Domain.Interfaces;
 
 public interface ITransactionContext : IAsyncDisposable
 {

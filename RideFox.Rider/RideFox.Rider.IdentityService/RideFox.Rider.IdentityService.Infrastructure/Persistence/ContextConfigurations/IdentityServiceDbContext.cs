@@ -14,15 +14,11 @@ public class IdentityServiceDbContext : DbContext, IIdentityServiceDbContext
 
     public IdentityServiceDbContext(DbContextOptions<IdentityServiceDbContext> options)
         : base(options)
-    {
-        var cancelationTokenSource = new CancellationTokenSource();
-        Database.EnsureCreatedAsync(cancelationTokenSource.Token);
-        Database.MigrateAsync(cancelationTokenSource.Token);
-    }
+    { }
 
-    public async Task SaveChanges(CancellationToken cancellationToken)
+    public async Task<int> SaveChanges(CancellationToken cancellationToken)
     {
-        await SaveChangesAsync(cancellationToken);
+        return await SaveChangesAsync(cancellationToken);
     }
 
     override protected void OnModelCreating(ModelBuilder modelBuilder)

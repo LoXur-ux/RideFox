@@ -1,17 +1,19 @@
-﻿using RideFox.Common.Enums;
+﻿using RideFox.Common.Common.Enums;
+using RideFox.Common.Common.Extensions;
 using System.Linq.Expressions;
 
-namespace RideFox.Common.Extensions;
-
-public static class LinqExtensions
+namespace RideFox.Common.Common.Extensions
 {
-    public static IQueryable<T> OrderBy<T, TOrder>(this IQueryable<T> source, Expression<Func<T, TOrder>> expression, OrderDirection direction)
+    public static class LinqExtensions
     {
-        return direction switch
+        public static IQueryable<T> OrderBy<T, TOrder>(this IQueryable<T> source, Expression<Func<T, TOrder>> expression, OrderDirection direction)
         {
-            OrderDirection.Acscending => source.OrderBy(expression),
-            OrderDirection.Descending => source.OrderByDescending(expression),
-            _ => source
-        };
+            return direction switch
+            {
+                OrderDirection.Acscending => source.OrderBy(expression),
+                OrderDirection.Descending => source.OrderByDescending(expression),
+                _ => source
+            };
+        }
     }
 }

@@ -1,8 +1,8 @@
 ﻿using CSharpFunctionalExtensions;
 using MediatR;
-using RideFox.Common.Feature;
+using RideFox.Common.Common.Feature;
 
-namespace RideFox.Common.Mediator;
+namespace RideFox.Common.Common.Mediator;
 
 /// <summary>
 /// SQRS Запрос.

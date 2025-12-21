@@ -1,4 +1,4 @@
-﻿using RideFox.Common.Domain;
+﻿using RideFox.Common.Common.Domain;
 using RideFox.Rider.IdentityService.Domain.Enums;
 
 namespace RideFox.Rider.IdentityService.Domain.Entities;
@@ -19,14 +19,16 @@ public class User : Entity
     public DateTime? LastLoginAt { get; set; }
 
     public Guid VerifyCodeId { get; set; }
-    public virtual VerifyCode VerifyCode { get; set; }
+    public virtual VerifyCode VerifyCode { get; set; } = null!;
 
     public virtual ICollection<UserRole> Roles { get; set; }
     public virtual ICollection<Token> Tokens { get; set; }
+    public virtual ICollection<UserPermission> Permissions { get; set; }
 
     public User()
     {
         Roles = new HashSet<UserRole>();
         Tokens = new HashSet<Token>();
+        Permissions = new HashSet<UserPermission>();
     }
 }

@@ -1,4 +1,4 @@
-﻿using RideFox.Common.Feature;
+﻿using RideFox.Common.Common.Feature;
 
 namespace RideFox.Rider.IdentityService.Application.Errors;
 

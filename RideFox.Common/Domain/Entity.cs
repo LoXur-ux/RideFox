@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace RideFox.Common.Domain;
+namespace RideFox.Common.Common.Domain;
 
 public abstract class Entity
 {

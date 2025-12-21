@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore.Storage;
-using RideFox.Common.Domain.Interfaces;
+using RideFox.Common.Common.Domain.Interfaces;
 using RideFox.Rider.IdentityService.Domain.Interfaces;
 
 namespace RideFox.Rider.IdentityService.Infrastructure.Persistence.ContextConfigurations;

@@ -2,9 +2,9 @@
 using Mapster;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-using RideFox.Common.Extensions;
-using RideFox.Common.Feature;
-using RideFox.Common.Mediator;
+using RideFox.Common.Common.Extensions;
+using RideFox.Common.Common.Feature;
+using RideFox.Common.Common.Mediator;
 using RideFox.Rider.IdentityService.Application.Errors;
 using RideFox.Rider.IdentityService.Domain.Interfaces;
 

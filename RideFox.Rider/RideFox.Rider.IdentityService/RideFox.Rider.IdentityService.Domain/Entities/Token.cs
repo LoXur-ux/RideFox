@@ -1,4 +1,4 @@
-﻿using RideFox.Common.Domain;
+﻿using RideFox.Common.Common.Domain;
 
 namespace RideFox.Rider.IdentityService.Domain.Entities;
 

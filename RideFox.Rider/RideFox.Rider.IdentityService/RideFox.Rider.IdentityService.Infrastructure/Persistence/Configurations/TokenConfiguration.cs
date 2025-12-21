@@ -1,15 +1,14 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using RideFox.Common.Common.Domain.Abstracts;
 using RideFox.Rider.IdentityService.Domain.Entities;
 
 namespace RideFox.Rider.IdentityService.Infrastructure.Persistence.Configurations;
 
-internal class TokenConfiguration : IEntityTypeConfiguration<Token>
+internal class TokenConfiguration : EntityTypeConfiguration<Token>
 {
-    public void Configure(EntityTypeBuilder<Token> builder)
+    public override void ConfigureEntity(EntityTypeBuilder<Token> builder)
     {
-        builder.HasKey(t => t.Id);
-
         builder.Property(t => t.Value)
             .IsRequired();
 
@@ -18,8 +17,7 @@ internal class TokenConfiguration : IEntityTypeConfiguration<Token>
 
         builder.HasOne(t => t.SubjectUser)
             .WithMany(u => u.Tokens)
-            .HasForeignKey(t => t.Subject)
-            .OnDelete(DeleteBehavior.Cascade);
+            .HasForeignKey(t => t.Subject);
 
         builder.Property(t => t.Issuer)
             .IsRequired();
@@ -31,6 +29,7 @@ internal class TokenConfiguration : IEntityTypeConfiguration<Token>
             .IsRequired();
 
         builder.Property(t => t.IssuedAt)
+            .HasDefaultValueSql("now()")
             .IsRequired();
     }
 }

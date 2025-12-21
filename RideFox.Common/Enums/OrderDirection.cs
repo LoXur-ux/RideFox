@@ -1,4 +1,4 @@
-﻿namespace RideFox.Common.Enums;
+﻿namespace RideFox.Common.Common.Enums;
 
 public enum OrderDirection : byte
 {
